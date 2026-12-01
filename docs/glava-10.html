@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 10. Как работают кварцевые часы — WatchCraft</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="reader" data-page="ch10">
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26"><span>WatchCraft</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Оглавление">☰ Главы</button>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-home" href="index.html">← Оглавление</a>
+  <ol class="toc"><li><a href="intro.html"><span class="toc-num">·</span><span>Как пользоваться книгой</span></a></li>
+<li><a href="glava-1.html"><span class="toc-num">1</span><span>Инструменты</span></a></li>
+<li><a href="glava-2.html"><span class="toc-num">2</span><span>Когда нельзя трогать самому и нести мастеру</span></a></li>
+<li><a href="glava-3.html"><span class="toc-num">3</span><span>Как открыть корпус и заднюю крышку</span></a></li>
+<li><a href="glava-4.html"><span class="toc-num">4</span><span>Замена батарейки</span></a></li>
+<li><a href="glava-5.html"><span class="toc-num">5</span><span>Как вытащить заводную головку</span></a></li>
+<li><a href="glava-6.html"><span class="toc-num">6</span><span>Как снять стрелки и поставить обратно</span></a></li>
+<li><a href="glava-7.html"><span class="toc-num">7</span><span>Как снять циферблат</span></a></li>
+<li><a href="glava-8.html"><span class="toc-num">8</span><span>Как снять и поставить ремешок</span></a></li>
+<li><a href="glava-9.html"><span class="toc-num">9</span><span>Как заменить стекло</span></a></li>
+<li class="active"><a href="glava-10.html"><span class="toc-num">10</span><span>Как работают кварцевые часы</span></a></li>
+<li><a href="glava-11.html"><span class="toc-num">11</span><span>Как работают механические часы</span></a></li>
+<li><a href="glava-12.html"><span class="toc-num">12</span><span>Упражнения, чтобы научиться ремонтировать часы</span></a></li>
+<li><a href="glava-13.html"><span class="toc-num">13</span><span>На каких часах начинать и к каким переходить потом</span></a></li>
+<li><a href="glava-14.html"><span class="toc-num">14</span><span>Telegram-сообщество и связь с автором</span></a></li></ol>
+</aside>
+<main class="content">
+<article class="chapter">
+<div class="kicker">Глава 10 из 14</div>
+<h1>Как работают кварцевые часы</h1>
+<p>Кварцевые часы считают время по кристаллу кварца, который колеблется <strong>32 768 раз в секунду</strong>. Отсюда точность: обычно ±15–20 секунд в месяц — лучше любой обычной механики.</p>
+<h3>Цепочка: от батарейки до стрелки</h3>
+<ol>
+<li><strong>Батарейка</strong> даёт ток (1,55 В).</li>
+<li><strong>Микросхема</strong> заставляет кварц колебаться.</li>
+<li><strong>Кварцевый резонатор</strong> (маленький цилиндрик) дрожит с частотой 32 768 Гц.</li>
+<li><strong>Микросхема</strong> делит эту частоту пополам 15 раз и получает 1 импульс в секунду.</li>
+<li><strong>Катушка</strong> (медная обмотка) получает импульс и создаёт магнитное поле.</li>
+<li><strong>Шаговый мотор</strong> (ротор с магнитом) поворачивается на пол-оборота.</li>
+<li><strong>Колёса</strong> передают движение на стрелки: секундная делает шаг, минутная и часовая идут медленнее через передаточные колёса.</li>
+</ol>
+<p>Именно поэтому секундная стрелка кварца <strong>прыгает</strong> раз в секунду, а не плывёт.</p>
+<figure class="media video"><div class="media-box"><span class="media-icon">▶</span><span class="media-kind">Видео</span></div><figcaption>механизм крупно, подписаны батарейка → кварц → катушка → мотор → колёса</figcaption></figure>
+<h3>Что чаще всего ломается</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Признак</th>
+<th>Вероятная причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Секундная прыгает сразу на 4 секунды</td>
+<td>Индикатор разряда (EOL): пора менять батарейку</td>
+</tr>
+<tr>
+<td>Стоят с новой батарейкой</td>
+<td>Контакт, грязь, следы течи, обрыв катушки</td>
+</tr>
+<tr>
+<td>Секундная дёргается на месте</td>
+<td>Стрелки цепляются или грязь в колёсах</td>
+</tr>
+<tr>
+<td>Отстают по несколько минут</td>
+<td>Стрелки терутся или загустела смазка</td>
+</tr>
+<tr>
+<td>Стоят после воды</td>
+<td>Коррозия — неси мастеру сразу</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout tip"><p><strong>Совет.</strong> Дешёвый кварцевый механизм часто выгоднее заменить целиком, чем чинить. Для практики держи 2–3 таких механизма для разборки (глава 12).</p></aside>
+<aside class="callout warn"><p><strong>Осторожно.</strong> Кварцевые механизмы боятся магнитов и статики. Не клади открытый механизм рядом с магнитной подставкой, динамиком или телефоном.</p></aside>
+</article>
+<nav class="prevnext"><a class="pn prev" href="glava-9.html"><small>Назад</small>Как заменить стекло</a><a class="pn next" href="glava-11.html"><small>Дальше</small>Как работают механические часы</a></nav>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
