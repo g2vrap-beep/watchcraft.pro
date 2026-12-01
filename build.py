@@ -161,57 +161,13 @@ def build():
 <nav class="prevnext">{prev_link}{next_link}</nav>"""
         (OUT / slugify_chapter(i)).write_text(page(ch["title"], body, chapters, i, f"ch{i}"), encoding="utf-8")
 
-    # главная: обложка + оглавление
-    groups = [("Практика", range(1, 10)), ("Теория", range(10, 12)), ("Рост", range(12, total))]
-    toc_html = ""
-    for name, rng in groups:
-        cards = []
-        for i in rng:
-            if i >= total:
-                continue
-            ch = chapters[i]
-            cards.append(f'<a class="card" href="{slugify_chapter(i)}"><span class="card-num">{chapter_num(ch["title"])}</span>'
-                         f'<span class="card-title">{html.escape(short_title(ch["title"]))}</span></a>')
-        toc_html += f'<section class="group"><h2>{name}</h2><div class="cards">{"".join(cards)}</div></section>'
-
-    home = f"""<section class="hero">
-  <div class="hero-text">
-    <div class="kicker">Учебник · {total - 1} глав</div>
-    <h1>{BOOK_TITLE}</h1>
-    <p class="lead">Для тех, кто ни разу не открывал часы. Батарейка, стрелки, циферблат, стекло, ремешок — и как устроены кварц и механика. Каждый шаг с фото и коротким видео.</p>
-    <p class="author">Автор — мастер с 16+ годами в часовом деле</p>
-    <a class="btn" href="intro.html">Начать читать →</a>
-  </div>
-  <div class="hero-art" aria-hidden="true">{HERO_SVG}</div>
-</section>
-{toc_html}"""
-    (OUT / "index.html").write_text(page(BOOK_TITLE, home, chapters, None, "home"), encoding="utf-8")
+    # главная: тёмная «дорогая» обложка
+    (OUT / "index.html").write_text(home_page(chapters), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"OK: {total} страниц глав + index.html в {OUT}")
 
 
-HERO_SVG = """<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-<defs><radialGradient id="dial" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#e9dfcc"/></radialGradient></defs>
-<circle cx="160" cy="160" r="150" fill="none" stroke="var(--brass)" stroke-width="6"/>
-<circle cx="160" cy="160" r="138" fill="url(#dial)" stroke="var(--ink)" stroke-opacity=".15"/>
-<g stroke="var(--ink)" stroke-linecap="round">
-<g id="ticks">
-<line x1="160" y1="30" x2="160" y2="50" stroke-width="5"/>
-<line x1="160" y1="270" x2="160" y2="290" stroke-width="5"/>
-<line x1="30" y1="160" x2="50" y2="160" stroke-width="5"/>
-<line x1="270" y1="160" x2="290" y2="160" stroke-width="5"/>
-</g>
-<g stroke-width="2.5" stroke-opacity=".7">
-<line x1="225" y1="47.4" x2="219" y2="57.8"/><line x1="272.6" y1="95" x2="262.2" y2="101"/>
-<line x1="272.6" y1="225" x2="262.2" y2="219"/><line x1="225" y1="272.6" x2="219" y2="262.2"/>
-<line x1="95" y1="272.6" x2="101" y2="262.2"/><line x1="47.4" y1="225" x2="57.8" y2="219"/>
-<line x1="47.4" y1="95" x2="57.8" y2="101"/><line x1="95" y1="47.4" x2="101" y2="57.8"/>
-</g></g>
-<g class="hand-h"><line x1="160" y1="160" x2="160" y2="92" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/></g>
-<g class="hand-m"><line x1="160" y1="160" x2="160" y2="56" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g>
-<g class="hand-s"><line x1="160" y1="180" x2="160" y2="44" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/></g>
-<circle cx="160" cy="160" r="7" fill="var(--brass)"/>
-</svg>"""
+from home import home_page  # noqa: E402
 
 if __name__ == "__main__":
     build()

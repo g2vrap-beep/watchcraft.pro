@@ -17,9 +17,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #16130f; --paper-2: #1e1a15; --card: #211c17;
-    --ink: #efe7da; --ink-2: #b3a796; --line: #3a3229;
-    --brass: #d4a352; --brass-soft: #3a2e1a;
+    --paper: #0B211A; --paper-2: #11291F; --card: #14342A;
+    --ink: #F2EBDD; --ink-2: #9DB1A6; --line: #24473B;
+    --brass: #CDA349; --brass-soft: #2a3a23;
     --warn: #ef8a74; --warn-soft: #3a211b;
     --tip: #7cc7aa; --tip-soft: #1b3029;
   }
@@ -33,10 +33,10 @@ img { max-width: 100%; }
 /* top bar */
 .topbar {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 20px; background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  padding: 12px 20px; background: #0B211A;
+  border-bottom: 1px solid rgba(205,163,73,.25);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 19px/1 var(--serif); letter-spacing: .02em; }
+.brand { display: flex; align-items: center; gap: 10px; color: #F2EBDD; text-decoration: none; font: 600 19px/1 var(--serif); letter-spacing: .02em; }
 .menu-btn { display: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font: 500 15px var(--sans); }
 
 /* layout */
