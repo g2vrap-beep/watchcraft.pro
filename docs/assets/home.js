@@ -18,9 +18,9 @@
     if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
   });
 
-  // разбор часов: слой k уходит вверх на k * STEP, вся стопка центрируется
-  var BASE = { 0: 292, 1: 262, 2: 234, 3: 222 };   // центр слоя в собранном виде (координаты SVG)
-  var STEP = 72;
+  // разбор часов: слой k уходит вверх на k * STEP (5 слоёв), вся стопка центрируется
+  var BASE = { 0: 300, 1: 292, 2: 284, 3: 279, 4: 276 };   // центр слоя в собранном виде (координаты SVG)
+  var STEP = 78;
   var target = 0, current = reduce ? 1 : 0;
 
   function progress() {
@@ -32,7 +32,7 @@
   }
 
   function render(p) {
-    var shift = STEP * 1.5 * p;
+    var shift = STEP * 2 * p;
     layers.forEach(function (g) {
       var k = +g.getAttribute('data-k');
       g.style.transform = 'translateY(' + (shift - k * STEP * p).toFixed(2) + 'px)';
