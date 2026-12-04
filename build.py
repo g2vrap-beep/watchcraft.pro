@@ -18,6 +18,8 @@ OUT = ROOT / "docs"
 
 SITE_NAME = "WatchCraft"
 BOOK_TITLE = "Часовое дело для новичков"
+SITE_URL = "https://g2vrap-beep.github.io/watchcraft.pro/"   # при переезде на свой домен поменять здесь и в home.py
+SITE_DESC = "Учебник по ремонту часов для новичков: батарейка, стрелки, циферблат, стекло, механика. Пошагово, от мастера с 12+ годами опыта."
 
 
 def slugify_chapter(i: int) -> str:
@@ -117,7 +119,16 @@ def page(title, body, chapters, active=None, page_id="home"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B211A">
 <title>{html.escape(title)} — {SITE_NAME}</title>
+<meta name="description" content="{html.escape(SITE_DESC)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{html.escape(title)} — {SITE_NAME}">
+<meta property="og:description" content="{html.escape(SITE_DESC)}">
+<meta property="og:image" content="{SITE_URL}assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
@@ -164,6 +175,15 @@ def build():
     # главная: тёмная «дорогая» обложка
     (OUT / "index.html").write_text(home_page(chapters), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    # страница 404 (GitHub Pages отдаёт её на любой несуществующий адрес; ссылки абсолютные)
+    (OUT / "404.html").write_text(f"""<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B211A"><meta name="robots" content="noindex">
+<title>Страница не найдена — {SITE_NAME}</title>
+<style>html,body{{height:100%;margin:0}}body{{background:#0B211A;color:#F7F1E4;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}}
+h1{{font-size:clamp(32px,6vw,56px);font-weight:500;margin:0 0 12px}}p{{color:#aab8ae;font-family:system-ui,sans-serif;margin:0 0 28px}}
+a{{display:inline-block;background:#CDA349;color:#0B211A;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;padding:14px 28px;border-radius:999px}}</style></head>
+<body><main><h1>Такой страницы нет</h1><p>Возможно, ссылка устарела.</p><a href="{SITE_URL}">На главную</a></main></body></html>""", encoding="utf-8")
     print(f"OK: {total} страниц глав + index.html в {OUT}")
 
 
