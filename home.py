@@ -90,7 +90,7 @@ def home_page(chapters):
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{BOOK_TITLE} — {SITE_NAME}">
 <meta property="og:description" content="Учебник по ремонту часов для новичков: от батарейки до сборки механики. Пошагово, от мастера с {AUTHOR_YEARS} годами опыта.">
-<meta property="og:image" content="https://g2vrap-beep.github.io/watchcraft.pro/assets/og.jpg">
+<meta property="og:image" content="https://watchcraft.pages.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" type="image/avif" href="assets/dial.avif"><link rel="preload" as="image" type="image/avif" href="assets/case.avif">

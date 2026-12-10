@@ -18,7 +18,7 @@ OUT = ROOT / "docs"
 
 SITE_NAME = "WatchCraft"
 BOOK_TITLE = "Часовое дело для новичков"
-SITE_URL = "https://g2vrap-beep.github.io/watchcraft.pro/"   # при переезде на свой домен поменять здесь и в home.py
+SITE_URL = "https://watchcraft.pages.dev/"   # при переезде на свой домен поменять здесь и в home.py
 SITE_DESC = "Учебник по ремонту часов для новичков: батарейка, стрелки, циферблат, стекло, механика. Пошагово, от мастера с 12+ годами опыта."
 
 
