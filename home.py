@@ -167,7 +167,7 @@ def home_page(chapters):
 </section>
 
 <section class="author wrap" id="author">
-  <div class="author-photo reveal"><img src="assets/author.avif" width="1000" height="1251" alt="Автор учебника за часовым верстаком" loading="lazy" decoding="async"></div>
+  <div class="author-photo reveal"><img src="assets/author.avif" width="1400" height="1752" alt="Автор учебника за часовым верстаком" loading="lazy" decoding="async"></div>
   <div class="author-text reveal">
     <p class="eyebrow">Автор</p>
     <h2>Мастер с <em>{AUTHOR_YEARS}</em> годами за верстаком.</h2>
